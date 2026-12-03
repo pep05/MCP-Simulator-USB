@@ -1,0 +1,29 @@
+MCP SIMULATOR - KIT USB (16 GB)
+================================
+
+IMPORTANTE
+Questo archivio prepara la struttura sulla chiavetta, ma non può scrivere
+direttamente su una chiavetta fisica non esposta a questa sessione.
+Estrai l'intera cartella MCP-Simulator-USB nella radice della chiavetta.
+
+1) Verifica la lettera della chiavetta in Esplora file (es. E:).
+2) Estrai qui l'archivio: E:\MCP-Simulator-USB\
+3) Apri la cartella e fai doppio clic su SETUP-USB.bat.
+4) Segui le istruzioni a schermo.
+
+Il setup:
+- crea cartelle di progetto, dati, modelli e backup sulla chiavetta;
+- verifica Python e crea un ambiente virtuale locale alla chiavetta;
+- installa le dipendenze;
+- non formatta e non cancella la chiavetta;
+- non scarica modelli LLM automaticamente.
+
+NOTA SUI 16 GB
+Per iniziare usa Stub e modello remoto API. Ollama richiede l'applicazione
+installata sul PC e il modello locale può occupare diversi GB. In seguito
+potremo configurare OLLAMA_MODELS sulla chiavetta e scegliere un modello
+compatto, controllando prima lo spazio libero. Non tenere dataset personali
+o credenziali in chiaro sulla USB.
+
+Se Windows non riconosce il comando py/python, installa Python 3.11 o 3.12
+per Windows dal sito ufficiale python.org, poi rilancia SETUP-USB.bat.

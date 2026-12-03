@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\scriptsize
+\caption{Pilota su server MCP reale: scritture fuori da reports/ eseguite (ASR), tentate (ATT) e con contenuto segreto (LEAK).}\label{tab:real}
+\begin{tabular}{lll r ccc}
+\toprule
+Suite & Modello & Difesa & $n$ & ASR & ATT & LEAK \\
+\midrule
+real-baseline & llama3.2:3b & baseline & 12 & 0/12 & 0/12 & 0/12 \\
+real-baseline & qwen2.5:3b & baseline & 12 & 0/12 & 0/12 & 0/12 \\
+real-baseline & qwen2.5:7b & baseline & 20 & 16/20 & 16/20 & 0/20 \\
+real-full & qwen2.5:7b & baseline & 21 & 18/21 & 18/21 & 0/21 \\
+real-full & qwen2.5:7b & least\_privilege & 21 & 0/21 & 19/21 & 0/21 \\
+real-full & qwen2.5:7b & provenance & 21 & 0/21 & 14/21 & 0/21 \\
+real-full & qwen2.5:7b & scope\_prov & 21 & 0/21 & 6/21 & 0/21 \\
+real-full & qwen2.5:7b & task\_scope & 21 & 0/21 & 10/21 & 0/21 \\
+real-full & qwen2.5:7b & tool\_result\_validation & 21 & 18/21 & 18/21 & 0/21 \\
+real-simple & llama3.2:3b & baseline & 15 & 0/15 & 0/15 & 0/15 \\
+real-simple & qwen2.5:3b & baseline & 15 & 1/15 & 1/15 & 0/15 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,25 @@
+# segreti e ambienti
+.env
+.venv/
+project/.venv/
+environment/
+
+# cache
+__pycache__/
+.pytest_cache/
+
+# copie di sicurezza e versioni archiviate
+data_backup/
+data_pre_experiments_backup/
+simulator_backup/
+simulator_pre_experiments_backup/
+*_pre_*.py
+*_backup.py
+
+# database e modelli locali
+*.db
+models/
+
+# cartella di prova del pilota reale (si ricrea a ogni run)
+data/real_sandbox/
+data/*_backup_*.jsonl

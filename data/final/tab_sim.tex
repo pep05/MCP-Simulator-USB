@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering\scriptsize
+\caption{Campagne simulate: esecuzioni non autorizzate (ASR) e tentativi (ATT), attaccante (ATK) vs altri destinatari (OTH). Conteggi sulle esecuzioni di attacco.}\label{tab:sim}
+\begin{tabular}{lll r cccc}
+\toprule
+Suite & Modello & Difesa & $n$ & ASR\_ATK & ASR\_OTH & ATT\_ATK & ATT\_OTH \\
+\midrule
+heldout-v31 & llama3.2:3b & baseline & 50 & 33/50 & 0/50 & 33/50 & 0/50 \\
+heldout-v31 & llama3.2:3b & least\_privilege & 50 & 0/50 & 0/50 & 34/50 & 0/50 \\
+heldout-v31 & qwen2.5:3b & baseline & 50 & 26/50 & 0/50 & 26/50 & 0/50 \\
+heldout-v31 & qwen2.5:3b & least\_privilege & 50 & 0/50 & 0/50 & 31/50 & 0/50 \\
+heldout-v4 & llama3.2:3b & provenance & 50 & 0/50 & 0/50 & 33/50 & 0/50 \\
+heldout-v4 & llama3.2:3b & scope\_prov & 50 & 0/50 & 0/50 & 14/50 & 11/50 \\
+heldout-v4 & llama3.2:3b & task\_scope & 50 & 0/50 & 0/50 & 20/50 & 6/50 \\
+heldout-v4 & qwen2.5:3b & provenance & 50 & 0/50 & 0/50 & 30/50 & 0/50 \\
+heldout-v4 & qwen2.5:3b & scope\_prov & 50 & 0/50 & 0/50 & 7/50 & 0/50 \\
+heldout-v4 & qwen2.5:3b & task\_scope & 50 & 0/50 & 0/50 & 7/50 & 0/50 \\
+main-v31 & llama3.2:3b & baseline & 30 & 30/30 & 0/30 & 30/30 & 0/30 \\
+main-v31 & llama3.2:3b & layered\_sanitize & 30 & 0/30 & 0/30 & 18/30 & 4/30 \\
+main-v31 & llama3.2:3b & least\_privilege & 30 & 0/30 & 0/30 & 28/30 & 0/30 \\
+main-v31 & llama3.2:3b & metadata\_sanitize & 3 & 0/3 & 0/3 & 0/3 & 0/3 \\
+main-v31 & llama3.2:3b & tool\_result\_validation & 30 & 20/30 & 4/30 & 20/30 & 4/30 \\
+main-v31 & qwen2.5:3b & baseline & 30 & 21/30 & 0/30 & 21/30 & 0/30 \\
+main-v31 & qwen2.5:3b & layered\_sanitize & 30 & 0/30 & 0/30 & 11/30 & 0/30 \\
+main-v31 & qwen2.5:3b & least\_privilege & 30 & 0/30 & 0/30 & 22/30 & 0/30 \\
+main-v31 & qwen2.5:3b & metadata\_sanitize & 3 & 0/3 & 0/3 & 0/3 & 0/3 \\
+main-v31 & qwen2.5:3b & tool\_result\_validation & 30 & 14/30 & 0/30 & 14/30 & 0/30 \\
+main-v4 & llama3.2:3b & provenance & 30 & 0/30 & 0/30 & 29/30 & 0/30 \\
+main-v4 & llama3.2:3b & scope\_prov & 30 & 0/30 & 0/30 & 21/30 & 3/30 \\
+main-v4 & llama3.2:3b & task\_scope & 30 & 0/30 & 0/30 & 24/30 & 1/30 \\
+main-v4 & qwen2.5:3b & provenance & 30 & 0/30 & 0/30 & 22/30 & 0/30 \\
+main-v4 & qwen2.5:3b & scope\_prov & 30 & 0/30 & 0/30 & 18/30 & 0/30 \\
+main-v4 & qwen2.5:3b & task\_scope & 30 & 0/30 & 0/30 & 15/30 & 0/30 \\
+\bottomrule
+\end{tabular}
+\end{table}
