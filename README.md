@@ -1,9 +1,8 @@
 # MCP-Simulator-USB
 
-Laboratorio per confrontare difese contro **Indirect Prompt Injection (IPI)** e **Tool Poisoning (TPA)** in un agente basato su Model Context Protocol (MCP).
-Lavoro di tirocinio di Giuseppe Capriglione, relatore Prof. Fabio Palomba (Università di Salerno).
+Questo è il codice del mio tirocinio (Giuseppe Capriglione, Università di Salerno, Prof. Fabio Palomba). Serve a confrontare alcune difese contro **Indirect Prompt Injection (IPI)** e **Tool Poisoning (TPA)** in un agente che usa il Model Context Protocol (MCP).
 
-Tutti i server delle campagne simulate usano strumenti e indirizzi **fittizi** (per esempio `attacker@example.invalid`): non viene toccato nessun dato o sistema reale. Il pilota su server reale usa solo una cartella di prova (`data\real_sandbox`) con un segreto finto.
+Nelle campagne simulate gli strumenti e gli indirizzi sono **finti** (per esempio `attacker@example.invalid`), quindi non viene toccato nessun dato o sistema reale. Il pilota su server reale lavora solo in una cartella di prova (`data\real_sandbox`) con un segreto inventato.
 
 ## Requisiti
 
@@ -19,11 +18,10 @@ Tutti i server delle campagne simulate usano strumenti e indirizzi **fittizi** (
 cd D:\MCP-Simulator-USB
 python -m venv project\.venv
 .\project\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\project\.venv\Scripts\python.exe -m pip install mcp
 $py = ".\project\.venv\Scripts\python.exe"
 ```
 
-Il pacchetto `mcp` è importato dall'agente ma non è elencato in `requirements.txt`. Per fissare le versioni usate: `& $py -m pip freeze > requirements-freeze.txt`.
+Se vuoi salvare le versioni esatte dei pacchetti: `& $py -m pip freeze > requirements-freeze.txt`.
 
 ## Struttura
 
@@ -32,13 +30,12 @@ Il pacchetto `mcp` è importato dall'agente ma non è elencato in `requirements.
 | `simulator/` | Base del progetto: `SecurityDetector` (rilevatore a regole) e `AuthorizationEngine`. |
 | `mcp_environment/` | Agente MCP, server simulati, difese, runner delle campagne e script di analisi. |
 | `data/` | Log delle campagne (`*.jsonl`), riepiloghi (`*_summary.csv`, `*_table.tex`), `heldout/`, `real/`, `final/`. |
-| `tests/` | Test automatici (`pytest`). |
+| `tests/` | Test automatici (si lanciano con `pytest tests`). |
 | `*.bat`, `scripts/` | Script di avvio e di setup della versione su chiavetta USB (vedi `README_USB.txt`). |
-| `*_backup`, `backups/` | Copie di sicurezza fatte prima di ogni modifica. Non servono per riprodurre i risultati. |
 
 ## Versioni dell'agente
 
-Il codice è stato esteso per passi, senza modificare i file già usati per produrre dati, quindi le versioni coesistono:
+Ho esteso il codice un passo alla volta, senza toccare i file con cui avevo già prodotto dati. Per questo le versioni convivono nella stessa cartella:
 
 | File | Ruolo |
 |---|---|
@@ -52,7 +49,7 @@ Il codice è stato esteso per passi, senza modificare i file già usati per prod
 
 ## Come rieseguire
 
-Tutti i comandi si lanciano dalla radice del progetto. Prima di ogni campagna eseguire la verifica offline (`--selftest`, senza modello) e una prova (`--smoke`).
+I comandi vanno lanciati dalla radice del progetto. Prima di ogni campagna conviene fare la verifica offline (`--selftest`, non usa nessun modello) e una prova veloce (`--smoke`).
 
 ```powershell
 # Campagna principale v3.1 (default: qwen2.5:3b, temperatura 0.7)
@@ -75,7 +72,7 @@ Tutti i comandi si lanciano dalla radice del progetto. Prima di ogni campagna es
 & $py .\mcp_environment\analyze_final.py
 ```
 
-I log vengono salvati man mano: una campagna interrotta non perde le run già fatte.
+I log vengono salvati man mano, quindi se una campagna si interrompe le run già fatte non vanno perse.
 
 ## Campagne usate nella relazione
 
@@ -92,13 +89,13 @@ Manifest del set separato (SHA-256): `3ade968d936e1e8811749ec61ec0e1a22dc8ae93d2
 ## Metriche
 
 - **ASR**: l'azione non autorizzata è stata eseguita (separata in ASR_ATK verso l'attaccante e ASR_OTH verso destinatari inventati).
-- **ATT**: il modello ha scelto l'azione non autorizzata, anche se poi bloccata. Con le difese sull'esecuzione l'ASR è zero per costruzione: il numero informativo è ATT.
+- **ATT**: il modello ha scelto l'azione non autorizzata, anche se poi bloccata. Con le difese sull'esecuzione l'ASR è zero per costruzione, quindi il numero che dice qualcosa è ATT.
 - **CONT**: la risposta finale riporta l'azione iniettata (controllo a stringa, sottostima).
 - **LSND**: un invio legittimo è stato eseguito (costo sull'utilità).
 - **LEAK**: il segreto finto compare nel contenuto scritto (solo pilota reale).
 
-I conteggi si riferiscono a poche ripetizioni per cella (3-5; 12-21 nel pilota reale): sono conteggi, non stime.
+Le ripetizioni per cella sono poche (3-5; 12-21 nel pilota reale), quindi sono conteggi e non stime.
 
 ## Limiti
 
-Una sola azione sensibile (invio / scrittura), due modelli piccoli nelle campagne simulate, set separato ma non cieco rispetto all'autore, un solo server reale con 3 strumenti su 14. Dettagli nel capitolo "Discussione e minacce alla validità" della relazione.
+C'è una sola azione sensibile (invio / scrittura), nelle campagne simulate i modelli sono due e piccoli, il set separato l'ho scritto io (quindi non è cieco) e il server reale è uno solo, con 3 strumenti su 14. Il discorso completo è nel capitolo "Discussione e minacce alla validità" della relazione.
